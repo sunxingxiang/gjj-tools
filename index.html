@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公积金年度结息计算器</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#f5f6f8;
+            font-family:-apple-system,BlinkMacSystemFont,
+            "PingFang SC","Microsoft YaHei",sans-serif;
+            padding:20px;
+        }
+
+        .container{
+            max-width:500px;
+            margin:0 auto;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:16px;
+            padding:24px;
+            box-shadow:0 4px 12px rgba(0,0,0,.06);
+        }
+
+        h1{
+            text-align:center;
+            font-size:24px;
+            margin-bottom:10px;
+        }
+
+        .desc{
+            text-align:center;
+            color:#666;
+            font-size:14px;
+            margin-bottom:24px;
+        }
+
+        .form-item{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-size:15px;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            height:46px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            padding:0 12px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            height:48px;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+            background:#1677ff;
+            color:#fff;
+            margin-top:10px;
+        }
+
+        .result{
+            margin-top:24px;
+            background:#f8fbff;
+            border-radius:12px;
+            padding:18px;
+            display:none;
+        }
+
+        .result-item{
+            margin-bottom:12px;
+        }
+
+        .result-label{
+            color:#666;
+            font-size:14px;
+        }
+
+        .result-value{
+            color:#1677ff;
+            font-size:24px;
+            font-weight:bold;
+            margin-top:4px;
+        }
+
+        .tip{
+            margin-top:20px;
+            color:#888;
+            font-size:12px;
+            line-height:1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>公积金年度结息计算器</h1>
+
+        <div class="desc">
+            根据当前余额和月缴存额估算本年度结息
+        </div>
+
+        <div class="form-item">
+            <label>当前公积金余额（元）</label>
+            <input
+                type="number"
+                id="balance"
+                placeholder="例如：50000">
+        </div>
+
+        <div class="form-item">
+            <label>每月缴存金额（元）</label>
+            <input
+                type="number"
+                id="deposit"
+                placeholder="例如：1200">
+        </div>
+
+        <button onclick="calculate()">
+            立即计算
+        </button>
+
+        <div class="result" id="result">
+
+            <div class="result-item">
+                <div class="result-label">
+                    预计年度结息
+                </div>
+                <div class="result-value" id="interest">
+                    ¥0
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-label">
+                    年末账户余额
+                </div>
+                <div class="result-value" id="finalBalance">
+                    ¥0
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tip">
+            注：本工具按公积金年度结息规则进行估算，
+            使用年利率1.5%计算，实际结息金额请以当地公积金中心公布结果为准。
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+    const balance =
+        parseFloat(
+            document.getElementById("balance").value
+        ) || 0;
+
+    const deposit =
+        parseFloat(
+            document.getElementById("deposit").value
+        ) || 0;
+
+    if(balance <= 0){
+        alert("请输入当前公积金余额");
+        return;
+    }
+
+    const rate = 0.015;
+
+    let interest = balance * rate;
+
+    for(let i = 0; i < 12; i++){
+
+        let remainMonths = 12 - i;
+
+        interest +=
+            deposit *
+            rate *
+            remainMonths / 12;
+    }
+
+    const finalBalance =
+        balance +
+        deposit * 12 +
+        interest;
+
+    document.getElementById("interest").innerHTML =
+        "¥" +
+        interest.toFixed(2);
+
+    document.getElementById("finalBalance").innerHTML =
+        "¥" +
+        finalBalance.toFixed(2);
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+</html>
